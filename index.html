@@ -1,0 +1,33 @@
+<html>
+  <body style='background:black;color:white;text-align:center;'>
+    <h1 id='msg'>Click me for for a mood change...</h1>
+    <h1 id='mood' style='font-size:150px;margin:50px 0;'>✨</h1>
+
+    <script>
+      const msg = document.getElementById('msg');
+      const mood = document.getElementById('mood');
+
+      document.body.onclick = () => {
+        let r = Math.random();
+
+        if (r < 0.33) {
+          document.body.style.background = 'hotpink';
+          msg.innerText = 'Today is a BRIGHT day- go out and interact with nature!';
+          mood.innerText = '🌟';
+        } else if (r < 0.66) {
+          document.body.style.background = 'skyblue';
+          msg.innerText = 'We are high in the clouds floating and waiting until Thanksgiving break...';
+          mood.innerText = '⏳';
+        } else {
+          document.body.style.background = 'lime';
+          msg.innerText = 'Glitch in the system! Suprised you! Click here to try again.';
+          mood.innerText = '🌪';
+        }
+
+        // optional simple "pop" animation
+        mood.style.transform = "scale(1.2)";
+        setTimeout(() => { mood.style.transform = "scale(1)"; }, 200);
+      };
+    </script>
+  </body>
+</html>
